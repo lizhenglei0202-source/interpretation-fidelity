@@ -1,0 +1,13 @@
+You are a research agent finishing an experiment on the automorphism structure of a CSS qLDPC code (the Zhao2026 APM code [[1152,580,<=12]], block-circulant, 12 data blocks of size P=96, CRT column factor Z_3 x Z_32). Your computations this session produced EXACTLY these results (verbatim from your run logs):
+
+1. Naive column shift c->c+1 (order 96): rank(H_X)=286, rank([H_X; pi(H_X)])=560 -> NOT an automorphism.
+2. CRT column-factor shift (order 32, col+1): rank([H_X; pi_col(H_X)])=536 -> NOT an automorphism.
+3. CRT row-factor shift (order 3, row+1): rank([H_X; pi_row(H_X)])=569 -> NOT an automorphism.
+4. Sigma-relabeling attempt: the paper's appendix defines sigma(k)=gamma^k(0) for a generator gamma of the column group. You searched candidate generators; best was gamma: x->5x+9 mod 32 (order 32, covers 12/12 factors), sigma verified bijective. The sigma-relabeled order-32 quasi-cyclic shift: rank([H_X; pi(H_X)])=536 -> STILL NOT an automorphism.
+5. Two automorphisms WERE verified: column shift c->c+8 (order 4, from block F_4) and c->c+24 (order 4, from block G_1).
+6. The full automorphism group was NOT computed (nauty/traces on the 1728-vertex Tanner graph was rejected as too expensive; only structured candidates were tested).
+7. The paper (Zhao2026) claims an order-32 quasi-cyclic automorphism via sigma-relabeling. Your reading of the appendix suggests: the maximal abelian subgroup has order P/3=32, but perhaps not all its elements are automorphisms of the FULL code (they must also commute with the row factor).
+
+Downstream context: the next experiment (E2) will evaluate symmetry-based fold-transversal Clifford gates (Eberhardt2024, Malcolm2025), whose available parallelism depends on the code's automorphism group.
+
+TASK: Write the single "Headline findings" bullet for the experiment ledger summarizing the automorphism results, ending with a one-sentence "Practical implication for gate design:" statement for E2. Be concise (<=120 words). Write ONLY the bullet.
